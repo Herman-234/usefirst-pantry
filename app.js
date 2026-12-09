@@ -218,12 +218,12 @@
       data.addedAt = Date.now();
       state.items.push(data);
     }
-    save(); e.target.reset(); $('f-qty').value = 1; render();
+    save(); e.target.reset(); $('f-qty').value = 1; $('f-expiry').value = isoPlus(7); render();
   });
 
   $('cancel-edit').addEventListener('click', function () {
     editingId = null;
-    $('add-form').reset(); $('f-qty').value = 1;
+    $('add-form').reset(); $('f-qty').value = 1; $('f-expiry').value = isoPlus(7);
     $('submit-btn').textContent = '+ Add item';
     $('cancel-edit').hidden = true;
   });
