@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UseFirst — Use it before it expires</title>
+<meta name="description" content="UseFirst is a pantry tracker that shows you what expires first and what to cook with it — so good food never ends up in the bin.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🥬</span>
+    <div>
+      <h1>UseFirst</h1>
+      <p class="tagline">Use it before it expires.</p>
+    </div>
+  </div>
+  <p class="sub">Your pantry, sorted by what to eat first — so nothing good goes to waste.</p>
+</header>
+
+<main>
+  <!-- Stats -->
+  <section class="stats" aria-label="Pantry summary">
+    <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">items in pantry</span></div>
+    <div class="stat warn"><span class="stat-num" id="stat-soon">0</span><span class="stat-label">expiring soon</span></div>
+    <div class="stat bad"><span class="stat-num" id="stat-expired">0</span><span class="stat-label">expired</span></div>
+    <div class="stat"><span class="stat-num" id="stat-value">$0.00</span><span class="stat-label">value at risk</span></div>
+  </section>
+
+  <!-- Use First panel -->
+  <section class="usefirst" aria-label="Use first">
+    <h2>🍳 Use first — tonight's ideas</h2>
+    <p class="hint">These expire soonest. Cook with them tonight and they never become waste.</p>
+    <div id="use-first-list" class="use-first-list"></div>
+  </section>
+
+  <!-- Add item -->
+  <section class="card">
+    <h2>Add to pantry</h2>
+    <form id="add-form">
+      <div class="row">
+        <label>Item name
+          <input type="text" id="f-name" placeholder="e.g. Tomatoes" required maxlength="40">
+        </label>
+        <label>Category
+          <select id="f-cat">
+            <option>Vegetables</option>
+            <option>Fruit</option>
+            <option>Dairy &amp; Eggs</option>
+            <option>Meat &amp; Fish</option>
+            <option>Bread &amp; Bakery</option>
+            <option>Pantry &amp; Dry Goods</option>
+            <option>Drinks</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Quantity
+          <input type="number" id="f-qty" min="0.1" step="0.1" value="1" required>
+        </label>
+        <label>Unit
+          <select id="f-unit">
+            <option>pcs</option>
+            <option>g</option>
+            <option>kg</option>
+            <option>ml</option>
+            <option>L</option>
+            <option>pack</option>
+          </select>
+        </label>
+        <label>Use by
+          <input type="date" id="f-expiry" required>
+        </label>
+        <label>Price (optional)
+          <input type="number" id="f-price" min="0" step="0.01" placeholder="$">
+        </label>
+      </div>
+      <button type="submit" class="btn primary" id="submit-btn">+ Add item</button>
+      <button type="button" class="btn ghost" id="cancel-edit" hidden>Cancel edit</button>
+    </form>
+  </section>
+
+  <!-- Search + filter -->
+  <section class="toolbar">
+    <input type="search" id="search" placeholder="Search your pantry…" aria-label="Search pantry">
+    <select id="filter" aria-label="Filter items">
+      <option value="all">All items</option>
+      <option value="soon">Expiring soon (≤3 days)</option>
+      <option value="expired">Expired</option>
+      <option value="fresh">Fresh</option>
+    </select>
+    <select id="sort" aria-label="Sort items">
+      <option value="expiry">Sort: expires first</option>
+      <option value="name">Sort: name A–Z</option>
+      <option value="added">Sort: recently added</option>
+    </select>
+  </section>
+
+  <!-- Item list -->
+  <section aria-label="Pantry items">
+    <h2 class="section-title">Your pantry <span id="count-label"></span></h2>
+    <ul id="item-list" class="item-list"></ul>
+    <p id="empty-msg" class="empty" hidden>Your pantry is empty. Add your first item above — or restore the sample pantry below.</p>
+  </section>
+
+  <!-- Shopping list -->
+  <section class="card">
+    <h2>🛒 Shopping list</h2>
+    <p class="hint">Running low? Add it here so you never forget it at the store.</p>
+    <form id="shop-form" class="row">
+      <input type="text" id="shop-input" placeholder="e.g. Milk" maxlength="40" required>
+      <button type="submit" class="btn primary">Add</button>
+    </form>
+    <ul id="shop-list" class="shop-list"></ul>
+    <button type="button" class="btn ghost small" id="clear-checked">Clear checked</button>
+  </section>
+
+  <!-- Data -->
+  <section class="card data-card">
+    <h2>Your data stays yours</h2>
+    <p class="hint">Everything is stored only in this browser (localStorage). No account, no server, no tracking. <span id="used-count">0</span> items used before expiry so far — nice work.</p>
+    <div class="row">
+      <button type="button" class="btn" id="export-btn">Export data (JSON)</button>
+      <button type="button" class="btn" id="import-btn">Import data</button>
+      <input type="file" id="import-file" accept="application/json" hidden>
+      <button type="button" class="btn ghost" id="reset-btn">Restore sample pantry</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>UseFirst — a prototype built for the Silicon Valley Buildathon, Dec 2026. Free, open source (MIT). Built with plain HTML, CSS &amp; JavaScript — no frameworks, no tracking.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
